@@ -30,13 +30,13 @@ function playGame() {
     switch (computerChoice) {
       case "rock":
         humanChoice === "paper" ? humanScore++ : computerScore++;
-        return;
+        break;
       case "paper":
         humanChoice === "scissors" ? humanScore++ : computerScore++;
-        return;
+        break;
       case "scissors":
         humanChoice === "rock" ? humanScore++ : computerScore++;
-        return;
+        break;
     }
   }
 
@@ -44,7 +44,7 @@ function playGame() {
     playRound(getHumanChoice().toLowerCase(), getComputerChoice());
   }
 
-  if (computerScore > humanScore) {
+  if (humanScore < computerScore) {
     console.log("Computer Wins!");
   } else if (computerScore === humanScore) {
     console.log("Draw!");
