@@ -1,4 +1,4 @@
-function getComputerChoice() {
+function getComputerSelection() {
   switch (Math.floor(Math.random() * 3)) {
     case 0:
       return "rock";
@@ -9,48 +9,37 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  return prompt("Rock, Paper or Scissors?");
-}
+let playerScore = 0;
+let computerScore = 0;
+let draws = 0;
 
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
+function playRound() {
+  let playerSelection = prompt("Rock, Paper or Scissors?");
+  let computerSelection = getComputerSelection();
 
-  function playRound(humanChoice, computerChoice) {
-    // console.log to check accuracy of final score
-    console.log(
-      `Human Choice is ${humanChoice} and Computer Choice is ${computerChoice}`,
-    );
-
-    if (humanChoice === computerChoice) {
-      return;
-    }
-
-    switch (computerChoice) {
+  if (playerSelection === computerSelection) {
+    draws++;
+  } else {
+    switch (playerSelection) {
       case "rock":
-        humanChoice === "paper" ? humanScore++ : computerScore++;
+        computerSelection === "scissors" ? playerScore++ : computerScore++;
         break;
       case "paper":
-        humanChoice === "scissors" ? humanScore++ : computerScore++;
+        computerSelection === "rock" ? playerScore++ : computerScore++;
         break;
       case "scissors":
-        humanChoice === "rock" ? humanScore++ : computerScore++;
+        computerSelection === "paper" ? playerScore++ : computerScore++;
         break;
     }
   }
 
-  for (let i = 0; i < 5; i++) {
-    playRound(getHumanChoice().toLowerCase(), getComputerChoice());
-  }
-
-  if (humanScore < computerScore) {
-    console.log("Computer Wins!");
-  } else if (computerScore === humanScore) {
-    console.log("Draw!");
-  } else {
-    console.log("Human Wins!");
-  }
+  alert(
+    `Computer Selection: ${computerSelection}\tPlayer Selection: ${playerSelection}\n
+    Computer Score: ${computerScore}\tPlayer Score: ${playerScore}\n
+    Draws: ${draws}`,
+  );
 }
 
-playGame();
+for (let i = 0; i < 5; i++) {
+  playRound();
+}
