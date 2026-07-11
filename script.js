@@ -13,8 +13,7 @@ let playerScore = 0;
 let computerScore = 0;
 let draws = 0;
 
-function playRound() {
-  let playerSelection = prompt("Rock, Paper or Scissors?");
+function playRound(playerSelection) {
   let computerSelection = getComputerSelection();
 
   if (playerSelection === computerSelection) {
@@ -33,13 +32,18 @@ function playRound() {
     }
   }
 
-  alert(
-    `Computer Selection: ${computerSelection}\tPlayer Selection: ${playerSelection}\n
-    Computer Score: ${computerScore}\tPlayer Score: ${playerScore}\n
-    Draws: ${draws}`,
-  );
-}
+  let resultsDiv = document.getElementById("results");
+  if (playerScore >= 5) {
+    resultsDiv.textContent = "Player Wins!!";
+    return;
+  }
 
-for (let i = 0; i < 5; i++) {
-  playRound();
+  if (computerScore >= 5) {
+    resultsDiv.textContent = "Computer Wins!!";
+    return;
+  }
+
+  resultsDiv.textContent = `Computer Selection: ${computerSelection}\tPlayer Selection: ${playerSelection}\n
+    Computer Score: ${computerScore}\tPlayer Score: ${playerScore}\n
+    Draws: ${draws}`;
 }
